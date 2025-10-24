@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Honey San — 100 Steak Celebration 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep midnight */
+      --accent:#ff4d6d; /* pink */
+      --accent2:#00f0ff; /* cyan */
+      --gold:#ffd166;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Poppins,system-ui,Segoe UI,Arial; background: radial-gradient(1200px 600px at 10% 10%, rgba(0,240,255,0.035), transparent), linear-gradient(180deg,var(--bg), #071020 140%); color:#fff; display:flex; align-items:center; justify-content:center; padding:32px;
+    }
+
+    .card{
+      width:min(980px,95%);
+      border-radius:18px; padding:36px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); box-shadow: 0 20px 60px rgba(2,6,23,0.6); position:relative; overflow:hidden; border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header{display:flex; gap:18px; align-items:center}
+    .avatar{
+      width:96px; height:96px; border-radius:18px; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:34px; color:#071020; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    h1{font-size:40px; margin:0 0 6px 0; letter-spacing:-0.02em}
+    .sub{color:rgba(255,255,255,0.72); margin:0}
+
+    .stats{display:flex; gap:18px; margin-top:18px}
+    .pill{background:var(--glass); padding:10px 14px; border-radius:12px; display:inline-flex; gap:10px; align-items:center}
+    .big{font-weight:800; font-size:22px}
+
+    .hero{
+      display:flex; gap:28px; align-items:center; margin-top:26px; flex-wrap:wrap;
+    }
+
+    .left{flex:1; min-width:260px}
+    .right{width:320px; min-width:220px}
+
+    .cta{margin-top:18px; display:flex; gap:12px}
+    .btn{padding:12px 18px; border-radius:12px; font-weight:700; border:0; cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#071020}
+    .btn-ghost{background:transparent; color:var(--gold); border:1px solid rgba(255,209,102,0.12)}
+
+    .floating-steaks{position:absolute; inset:0; pointer-events:none}
+
+    /* steak emoji or icon floats */
+    .steak{position:absolute; font-size:30px; transform-origin:center; animation:float 6s linear infinite; will-change:transform,opacity}
+    @keyframes float{0%{transform:translateY(0) rotate(0) scale(1)}50%{transform:translateY(-30px) rotate(10deg) scale(1.05)}100%{transform:translateY(0) rotate(0) scale(1)}}
+
+    /* confetti canvas sits on top */
+    #confetti{position:absolute; inset:0; pointer-events:none}
+
+    /* celebration banner */
+    .banner{display:inline-flex; gap:12px; align-items:center; background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.02)}
+
+    footer{margin-top:22px; color:rgba(255,255,255,0.55); font-size:13px}
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      h1{font-size:28px}
+      .right{width:100%}
+      .hero{flex-direction:column}
+    }
+
+    /* subtle pulse */
+    .pulse{animation:pulse 1.8s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+    /* spotlight */
+    .spot{position:absolute; right:-150px; top:-150px; width:500px; height:500px; background:radial-gradient(circle at 30% 20%, rgba(0,240,255,0.08), transparent 20% ); filter:blur(40px); pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <div class="spot" aria-hidden="true"></div>
+    <canvas id="confetti"></canvas>
+    <div class="floating-steaks" aria-hidden="true">
+      <!-- some steaks placed by JS for animation -->
+    </div>
+
+    <header>
+      <div class="avatar" aria-hidden="true">HS</div>
+      <div>
+        <h1 id="title">Honey San(Professional Blammer) — 100 Steak Celebration 🎉</h1>
+        <p class="sub">Thanks me bro!</p>
+        <div class="stats" aria-hidden="true">
+          <div class="pill"><span class="big">100</span><span>Steak moments</span></div>
+          <div class="pill"><span class="big">TikTok</span><span>Creator</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="left">
+        <div class="banner" role="status" aria-live="polite">
+          <strong style="font-size:16px">Celebration Mode</strong>
+          <span style="opacity:0.8">—  🥩✨</span>
+        </div>
+
+        <p style="margin-top:18px; line-height:1.5; color:rgba(255,255,255,0.9)">Bro i made this shit for you U should probably thank me!</p>
+
+        <div class="cta">
+          <button class="btn btn-primary pulse" onclick="openTik()">Follow Honey San on TikTok</button>
+          <button class="btn btn-ghost" onclick="sharePage()">Share this page</button>
+        </div>
+
+        <div style="margin-top:16px; font-size:13px; color:rgba(255,255,255,0.6)">clink this link to follow her tiktok</div>
+      </div>
+
+      <div class="right" aria-hidden="true">
+        <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:14px; border:1px solid rgba(255,255,255,0.02);">
+          <h3 style="margin:0 0 8px 0">Milestone Highlights</h3>
+          <ul style="margin:0; padding-left:18px; color:rgba(255,255,255,0.78)">
+            <li>100 Steak with bruh</li>
+            <li>Big smiles</li>
+            <li>Big Blammer</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:14px; padding:14px; border-radius:12px; background:linear-gradient(90deg, rgba(255,77,109,0.06), rgba(0,240,255,0.02));">
+          <h4 style="margin:0 0 10px 0">lol</h4>
+          <textarea id="message" rows="4" placeholder="Write a short congrats message for Honey San..." style="width:100%; border-radius:8px; padding:10px; border:0; background:rgba(0,0,0,0.18); color:#fff"></textarea>
+          <button class="btn btn-primary" style="margin-top:10px; width:100%" onclick="postMessage()">Send message</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Made with ❤️ for <strong>Honey San</strong>.
+    </footer>
+  </div>
+
+  <script>
+    // Open TikTok profile (replace the username part if you have the exact handle)
+    function openTik(){
+      // If the user has a specific TikTok username, replace 'honey_san' below.
+      const username = 'honey_in_clouds';
+      const url = `https://www.tiktok.com/@honey_in_clouds?_t=ZS-90o55xZUILK&_r=1`;
+      window.open(url, '_blank');
+}
+
+    function sharePage(){
+      if(navigator.share){
+        navigator.share({title: document.title, text: 'Celebrate with Honey San(Professional Blammer) — 100 Steak on TikTok!', url: location.href}).catch(()=>{});
+      }else{
+        navigator.clipboard?.writeText(location.href).then(()=>alert('Link copied to clipboard!'), ()=>alert('Could not copy link.'));
+      }
+    }
+
+    function postMessage(){
+      const msg = document.getElementById('message').value.trim();
+      if(!msg) return alert('Hey Super shitty write a message first!');
+      alert('D:\n\n' + msg);
+      document.getElementById('message').value = '';
+    }
+
+    // create floating steaks
+    const steakEmojis = ['🥩','🍖','🍗','🔥'];
+    const container = document.querySelector('.floating-steaks');
+    for(let i=0;i<18;i++){
+      const s = document.createElement('div');
+      s.className = 'steak';
+      s.style.left = (Math.random()*100) + '%';
+      s.style.top = (Math.random()*100) + '%';
+      s.style.opacity = (0.5 + Math.random()*0.9).toFixed(2);
+      s.style.transform = `translate(-50%, -50%) rotate(${(Math.random()*40-20)}deg) scale(${0.8 + Math.random()*0.6})`;
+      s.textContent = steakEmojis[Math.floor(Math.random()*steakEmojis.length)];
+      s.style.animationDuration = (5 + Math.random()*4).toFixed(2) + 's';
+      container.appendChild(s);
+    }
+
+    // simple confetti -- lightweight
+    (function(){
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      let W, H, pieces = [];
+      function resize(){ W = canvas.width = canvas.clientWidth; H = canvas.height = canvas.clientHeight; }
+      window.addEventListener('resize', resize); resize();
+
+      function rand(min,max){return Math.random()*(max-min)+min}
+      function make(){
+        for(let i=0;i<120;i++){
+          pieces.push({x:rand(0,W), y:rand(-H, H), r:rand(4,9), d:rand(1,3), color:['#ff4d6d','#ffd166','#00f0ff','#ffffff'][Math.floor(Math.random()*4)], tilt:rand(-10,10), speed:rand(1,3)});
+        }
+      }
+      make();
+
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        for(let p of pieces){
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r*1.8, p.r/2);
+          ctx.closePath();
+        }
+      }
+
+      function update(){
+        for(let p of pieces){
+          p.y += p.speed + Math.sin(Date.now()/1000 + p.d) * 0.5;
+          p.x += Math.sin(Date.now()/600 + p.d) * 0.7;
+          p.tilt += 0.05;
+          if(p.y > H + 20){ p.y = -20; p.x = rand(0,W); }
+        }
+      }
+
+      function loop(){ draw(); update(); requestAnimationFrame(loop); }
+      loop();
+
+      // short sparkle burst
+      setInterval(()=>{
+        for(let i=0;i<35;i++) pieces.push({x:rand(0,W), y:rand(0,H/2), r:rand(2,7), d:rand(1,3), color:['#ffd166','#ff4d6d','#00f0ff'][Math.floor(Math.random()*3)], tilt:0, speed:rand(1,4)});
+        // keep size reasonable
+        if(pieces.length>600) pieces = pieces.slice(pieces.length-400);
+      }, 2500);
+    })();
+
+    // small accessibility: focusable keyboard shortcuts
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'f') openTik();
+      if(e.key === 's') sharePage();
+    });
+  </script>
+</body>
+</html>
